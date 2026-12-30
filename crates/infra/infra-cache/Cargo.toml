@@ -1,0 +1,9 @@
+[package]
+name = "infra-cache"
+version.workspace = true
+edition.workspace = true
+
+[dependencies]
+moka.workspace = true
+serde.workspace = true
+serde_json.workspace = true

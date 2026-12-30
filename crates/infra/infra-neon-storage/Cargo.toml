@@ -1,0 +1,15 @@
+[package]
+name = "infra-neon-storage"
+version.workspace = true
+edition.workspace = true
+
+[dependencies]
+anyhow.workspace = true
+aws-credential-types.workspace = true
+aws-sdk-s3.workspace = true
+aws-smithy-types.workspace = true
+bytes.workspace = true
+futures-util.workspace = true
+tracing.workspace = true
+wedding-config.workspace = true
+wedding-core.workspace = true

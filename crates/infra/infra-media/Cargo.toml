@@ -1,0 +1,17 @@
+[package]
+name = "infra-media"
+version.workspace = true
+edition.workspace = true
+
+[dependencies]
+anyhow.workspace = true
+async_zip.workspace = true
+axum.workspace = true
+blurhash.workspace = true
+futures-util.workspace = true
+image.workspace = true
+infra-neon-storage.workspace = true
+tokio.workspace = true
+tokio-util.workspace = true
+tracing.workspace = true
+wedding-core.workspace = true

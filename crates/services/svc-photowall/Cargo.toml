@@ -1,0 +1,21 @@
+[package]
+name = "svc-photowall"
+version.workspace = true
+edition.workspace = true
+
+[dependencies]
+axum.workspace = true
+chrono.workspace = true
+dashmap.workspace = true
+futures-util.workspace = true
+http.workspace = true
+infra-cache.workspace = true
+infra-neon-storage.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+sqlx.workspace = true
+tokio.workspace = true
+tokio-stream.workspace = true
+uuid.workspace = true
+wedding-core.workspace = true
+wedding-crypto.workspace = true

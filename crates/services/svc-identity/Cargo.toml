@@ -1,0 +1,19 @@
+[package]
+name = "svc-identity"
+version.workspace = true
+edition.workspace = true
+
+[dependencies]
+axum.workspace = true
+axum-extra.workspace = true
+chrono.workspace = true
+http.workspace = true
+infra-cache.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+sqlx.workspace = true
+time.workspace = true
+uuid.workspace = true
+wedding-config.workspace = true
+wedding-core.workspace = true
+wedding-crypto.workspace = true

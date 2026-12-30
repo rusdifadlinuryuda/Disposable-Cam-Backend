@@ -1,0 +1,25 @@
+[package]
+name = "cli-admin"
+version.workspace = true
+edition.workspace = true
+
+[[bin]]
+name = "cli-admin"
+path = "src/main.rs"
+
+[dependencies]
+anyhow.workspace = true
+chrono.workspace = true
+clap.workspace = true
+infra-media.workspace = true
+infra-neon-db.workspace = true
+infra-neon-storage.workspace = true
+serde_json.workspace = true
+sqlx.workspace = true
+tokio.workspace = true
+tracing.workspace = true
+uuid.workspace = true
+wedding-config.workspace = true
+wedding-core.workspace = true
+wedding-crypto.workspace = true
+wedding-telemetry.workspace = true

@@ -1,0 +1,18 @@
+[package]
+name = "svc-media-worker"
+version.workspace = true
+edition.workspace = true
+
+[dependencies]
+anyhow.workspace = true
+chrono.workspace = true
+infra-media.workspace = true
+infra-neon-storage.workspace = true
+infra-notifier.workspace = true
+infra-queue.workspace = true
+sqlx.workspace = true
+svc-photowall.workspace = true
+tokio.workspace = true
+tracing.workspace = true
+uuid.workspace = true
+wedding-core.workspace = true

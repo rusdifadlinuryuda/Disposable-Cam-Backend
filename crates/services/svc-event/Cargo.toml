@@ -1,0 +1,20 @@
+[package]
+name = "svc-event"
+version.workspace = true
+edition.workspace = true
+
+[dependencies]
+axum.workspace = true
+chrono.workspace = true
+http.workspace = true
+infra-cache.workspace = true
+infra-notifier.workspace = true
+infra-queue.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+sqlx.workspace = true
+svc-identity.workspace = true
+uuid.workspace = true
+wedding-config.workspace = true
+wedding-core.workspace = true
+wedding-crypto.workspace = true

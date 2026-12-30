@@ -1,0 +1,127 @@
+[workspace]
+resolver = "2"
+members = [
+    # Shared Kernel
+    "crates/shared/wedding-core",
+    "crates/shared/wedding-config",
+    "crates/shared/wedding-telemetry",
+    "crates/shared/wedding-crypto",
+    # Infrastructure Adapters
+    "crates/infra/infra-neon-db",
+    "crates/infra/infra-neon-storage",
+    "crates/infra/infra-cache",
+    "crates/infra/infra-queue",
+    "crates/infra/infra-media",
+    "crates/infra/infra-notifier",
+    # Bounded-Context Services
+    "crates/services/svc-identity",
+    "crates/services/svc-event",
+    "crates/services/svc-camera",
+    "crates/services/svc-gallery",
+    "crates/services/svc-photowall",
+    "crates/services/svc-media-worker",
+    "crates/services/svc-export",
+    "crates/services/svc-notification",
+    # Executable Binaries
+    "apps/api-gateway",
+    "apps/cli-admin",
+]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+authors = ["VOWROLL Engineering"]
+
+[workspace.dependencies]
+# Internal shared
+wedding-core = { path = "crates/shared/wedding-core" }
+wedding-config = { path = "crates/shared/wedding-config" }
+wedding-telemetry = { path = "crates/shared/wedding-telemetry" }
+wedding-crypto = { path = "crates/shared/wedding-crypto" }
+
+# Internal infra
+infra-neon-db = { path = "crates/infra/infra-neon-db" }
+infra-neon-storage = { path = "crates/infra/infra-neon-storage" }
+infra-cache = { path = "crates/infra/infra-cache" }
+infra-queue = { path = "crates/infra/infra-queue" }
+infra-media = { path = "crates/infra/infra-media" }
+infra-notifier = { path = "crates/infra/infra-notifier" }
+
+# Internal services
+svc-identity = { path = "crates/services/svc-identity" }
+svc-event = { path = "crates/services/svc-event" }
+svc-camera = { path = "crates/services/svc-camera" }
+svc-gallery = { path = "crates/services/svc-gallery" }
+svc-photowall = { path = "crates/services/svc-photowall" }
+svc-media-worker = { path = "crates/services/svc-media-worker" }
+svc-export = { path = "crates/services/svc-export" }
+svc-notification = { path = "crates/services/svc-notification" }
+
+# Async & Web
+tokio = { version = "1", features = ["full"] }
+tokio-util = { version = "0.7", features = ["io", "compat"] }
+tokio-stream = { version = "0.1", features = ["sync"] }
+futures-util = "0.3"
+axum = { version = "0.8", features = ["macros"] }
+axum-extra = { version = "0.10", features = ["cookie"] }
+tower = "0.5"
+tower-http = { version = "0.6", features = ["cors", "trace", "request-id", "limit", "set-header", "compression-gzip"] }
+http = "1"
+bytes = "1"
+
+# Database & Migrations
+sqlx = { version = "0.8", default-features = false, features = ["runtime-tokio", "tls-rustls", "postgres", "uuid", "chrono", "json", "migrate", "macros"] }
+
+# Neon Object Storage (S3-Compatible)
+aws-config = { version = "1", default-features = false, features = ["rt-tokio"] }
+aws-sdk-s3 = { version = "1", default-features = false, features = ["rt-tokio", "default-https-client", "sigv4a"] }
+aws-credential-types = "1"
+aws-smithy-types = "1"
+
+# Cache, Concurrency & Rate Limit
+moka = { version = "0.12", features = ["future"] }
+dashmap = "6"
+governor = "0.8"
+
+# Media & Streaming ZIP
+image = { version = "0.25", default-features = false, features = ["jpeg", "png", "webp"] }
+blurhash = "0.2"
+async_zip = { version = "0.0.17", features = ["tokio"] }
+qrcode = { version = "0.14", features = ["svg"] }
+
+# HTTP Client (Resend email notifier & integration tests)
+reqwest = { version = "0.12", default-features = false, features = ["json", "rustls-tls"] }
+
+# Auth & Crypto
+argon2 = "0.5"
+jsonwebtoken = "9"
+hmac = "0.12"
+sha2 = "0.10"
+hex = "0.4"
+rand = "0.8"
+subtle = "2"
+
+# Serialization, IDs & Time
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+uuid = { version = "1", features = ["v7", "v4", "serde"] }
+chrono = { version = "0.4", features = ["serde"] }
+time = "0.3"
+url = "2"
+
+# Error, Telemetry, Config, CLI
+thiserror = "2"
+anyhow = "1"
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter", "json", "fmt"] }
+dotenvy = "0.15"
+clap = { version = "4", features = ["derive"] }
+async-trait = "0.1"
+base64 = "0.22"
+
+[profile.release]
+lto = "thin"
+codegen-units = 1
+strip = true
+panic = "abort"

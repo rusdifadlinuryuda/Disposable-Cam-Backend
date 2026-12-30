@@ -1,0 +1,17 @@
+[package]
+name = "svc-export"
+version.workspace = true
+edition.workspace = true
+
+[dependencies]
+axum.workspace = true
+http.workspace = true
+infra-media.workspace = true
+infra-neon-storage.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+sqlx.workspace = true
+svc-identity.workspace = true
+uuid.workspace = true
+wedding-config.workspace = true
+wedding-core.workspace = true
